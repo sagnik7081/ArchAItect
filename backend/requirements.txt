@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+python-jose
+passlib[bcrypt]
+sqlalchemy
+pydantic
+langchain
+python-dotenv
+langchain_groq
+pydantic[email]
+langchain-core 
+langchain-community

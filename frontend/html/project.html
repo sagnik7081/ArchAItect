@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project - AI Architecture Designer</title>
+    <link rel="stylesheet" href="../css/style.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dark">
+
+<!-- 🔹 NAVBAR -->
+<nav class="navbar">
+    <div class="nav-left">
+        <a href="../index.html" style="text-decoration: none;">
+            <h2 class="brand">
+                <span class="brand-icon">⚡</span>
+                AI Architecture Designer
+            </h2>
+        </a>
+    </div>
+
+    <div class="nav-right">
+        <button id="themeToggle" class="theme-toggle">☀️</button>
+        <div class="avatar-menu" id="userAvatar">
+            <span class="avatar">U</span>
+            <div class="dropdown">
+                <a href="dashboard.html">📊 Dashboard</a>
+                <a href="#" id="logoutBtn">🚪 Logout</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+
+    <h2 id="projectTitle" style="margin-bottom: 8px;">Project</h2>
+
+    <button id="backBtn" style="margin-bottom: 24px; background: var(--bg-tertiary); color: var(--text-primary); box-shadow: none; border: 1px solid var(--border-color);">
+        ← Back to Dashboard
+    </button>
+
+    <!-- 🔹 SELECT VERSION -->
+    <div class="card" style="margin-bottom: 20px; padding: 20px;">
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+            <select id="versionSelect">
+                <option value="">Select Architecture Version</option>
+            </select>
+
+            <button id="deleteVersionBtn" class="danger-btn" style="margin: 0;">
+                🗑 Delete Version
+            </button>
+        </div>
+    </div>
+
+    <!-- 🔥 COMPARE VERSIONS -->
+    <div class="card" style="margin-bottom: 20px; padding: 20px;">
+        <h3 style="margin-bottom: 16px;">🔄 Compare Versions</h3>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+            <select id="fromVersion">
+                <option value="">From Version</option>
+            </select>
+
+            <span style="color: var(--text-muted);">→</span>
+
+            <select id="toVersion">
+                <option value="">To Version</option>
+            </select>
+
+            <button id="compareBtn" style="margin: 0;">Compare</button>
+        </div>
+    </div>
+
+    <!-- 🔘 ACTION BUTTONS -->
+    <div class="project-actions">
+        <button id="analyzeBtn">🔍 Analyze</button>
+        <button id="architectureBtn">🏗️ Architecture</button>
+        <button id="diagramBtn">📐 Diagram</button>
+        <button id="explainBtn">💡 Explain</button>
+        <button id="scoreBtn">⭐ Score</button>
+        <button id="improveBtn">🚀 Improve</button>
+        <button id="costBtn">💰 Cost</button>
+        <button id="downloadSvgBtn" style="background: var(--bg-tertiary); color: var(--text-primary); box-shadow: none; border: 1px solid var(--border-color);">📥 SVG</button>
+        <button id="reportBtn" style="background: var(--bg-tertiary); color: var(--text-primary); box-shadow: none; border: 1px solid var(--border-color);">📄 Report</button>
+    </div>
+
+    <!-- 📊 DASHBOARD -->
+    <div class="card" id="qualityDashboard" style="display:none; margin-top: 25px;">
+        <h2>📊 Architecture Quality Dashboard</h2>
+
+        <canvas id="scoreBarChart" height="120"></canvas>
+
+        <hr>
+
+        <canvas id="scoreTrendChart" height="120"></canvas>
+    </div>
+
+    <!-- 📤 OUTPUT -->
+    <div class="output-box" id="output">
+        <div style="text-align: center; padding: 40px; color: var(--text-muted);">
+            <div style="font-size: 48px; margin-bottom: 16px; opacity: 0.5;">🎯</div>
+            <p>Select an action above to generate architecture insights</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- Mermaid -->
+<script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+<script>
+    mermaid.initialize({ 
+        startOnLoad: false,
+        theme: 'dark',
+        themeVariables: {
+            primaryColor: '#0ea5e9',
+            primaryTextColor: '#f1f5f9',
+            primaryBorderColor: '#38bdf8',
+            lineColor: '#64748b',
+            secondaryColor: '#8b5cf6',
+            tertiaryColor: '#1e293b'
+        }
+    });
+</script>
+
+<script src="../js/project.js"></script>
+
+<!-- Theme Toggle Script -->
+<script>
+const isDark = localStorage.getItem("theme") !== "light";
+if (!isDark) document.body.classList.remove("dark");
+
+const toggle = document.getElementById("themeToggle");
+toggle.textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+
+toggle.onclick = () => {
+    document.body.classList.toggle("dark");
+    const isDarkNow = document.body.classList.contains("dark");
+    localStorage.setItem("theme", isDarkNow ? "dark" : "light");
+    toggle.textContent = isDarkNow ? "☀️" : "🌙";
+    
+    // Update mermaid theme
+    mermaid.initialize({ 
+        theme: isDarkNow ? 'dark' : 'default'
+    });
+};
+
+// Update avatar if user exists
+const user = JSON.parse(localStorage.getItem("user"));
+if (user && user.name) {
+    document.querySelector('.avatar').textContent = user.name[0].toUpperCase();
+}
+
+// Logout handler
+document.getElementById("logoutBtn").onclick = () => {
+    localStorage.clear();
+    window.location.href = "login.html";
+};
+</script>
+
+</body>
+</html>
