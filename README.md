@@ -103,8 +103,9 @@
 | **SQLAlchemy** | Database ORM |
 | **JWT** | Secure authentication |
 | **LangChain** | AI orchestration |
-| **Groq LLM** | Fast AI inference |
+| **Groq (GPT-OSS-20B)** | Fast AI inference |
 | **Mermaid** | Diagram generation |
+| **LangGraph** | Agent pipeline test harness |
 
 <br/>
 
@@ -126,15 +127,18 @@
 ## 📁 Project Structure
 
 ```
-🧠 ai-architecture-designer/
+🧠 ArchAItect/
 │
 ├── 🔧 backend/
 │   ├── 📂 app/
 │   │   ├── 🔐 auth/          # Authentication logic
 │   │   ├── 📋 projects/      # Project management
 │   │   ├── 🤖 agents/        # AI agents
+│   │   ├── ⚙️ core/          # Config and security (JWT, password hashing)
 │   │   ├── 💾 db/            # Database models
 │   │   └── 🚀 main.py        # FastAPI entry point
+│   ├── 🧪 langgraph_pipeline_test.py   # LangGraph harness: runs all agents end to end
+│   ├── 📊 run_pipeline_batch.py        # Runs the harness on 10 prompts and summarizes
 │   └── 📜 requirements.txt
 │
 ├── 🎨 frontend/
@@ -171,8 +175,8 @@
 ### 1️⃣ Clone the Repository
 
 ```bash
-git clone https://github.com/sagnik7081/ai-system-architecture-designer.git
-cd ai-architecture-designer
+git clone https://github.com/sagnik7081/ArchAItect.git
+cd ArchAItect
 ```
 
 ### 2️⃣ Backend Setup
@@ -271,6 +275,28 @@ graph LR
 
 <br/>
 
+## 📊 Evaluation
+
+<div align="center">
+
+| Metric | Result |
+|:------:|:-------|
+| 🧪 **Test Harness** | LangGraph graph chaining the agents as nodes |
+| 📝 **Prompts Tested** | 10 varied project descriptions |
+| ✅ **Completed** | 9 of 10 ran all 7 stages with valid output |
+| ⏱️ **Median Time** | 47 s end to end |
+| ⚠️ **Failure** | 1 run stopped at Groq's free-tier daily token limit |
+
+</div>
+
+The harness records per-stage latency and output validity. To reproduce:
+
+```bash
+cd backend
+python langgraph_pipeline_test.py          # one run
+python run_pipeline_batch.py --pause 20    # 10 prompts
+```
+
 ## 🔐 Security
 
 <div align="center">
@@ -278,7 +304,7 @@ graph LR
 | Feature | Implementation |
 |:-------:|:---------------|
 | 🔑 **Authentication** | JWT-based secure tokens |
-| 🛡️ **API Security** | Protected routes with middleware |
+| 🛡️ **API Security** | Protected routes via FastAPI dependencies |
 | 💾 **Token Storage** | Browser localStorage |
 | 🔒 **Password** | Secure hashing with bcrypt |
 
@@ -329,9 +355,9 @@ Contributions are what make the open source community such an amazing place to l
 
 ### 👨‍💻 Sagnik Ghosh
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](linkedin.com/in/sagnik-ghosh-a8a57b2a9/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/sagnik-ghosh-a8a57b2a9/)
 [![GitHub](https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white)](https://github.com/sagnik7081)
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](sagnik7081@gmail.com)
+[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:sagnik7081@gmail.com)
 
 <br/>
 
@@ -357,7 +383,7 @@ If this project helped you, please consider giving it a ⭐!
 
 <br/>
 
-[![Star History Chart](https://api.star-history.com/svg?repos=yourusername/ai-architecture-designer&type=Date)](https://star-history.com/#yourusername/ai-architecture-designer&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=sagnik7081/ArchAItect&type=Date)](https://star-history.com/#yourusername/ai-architecture-designer&Date)
 
 </div>
 
